@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Grow Your Email List Without Social Media — Kylie Kelly</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700;1,800&family=Cormorant+Garamond:ital,wght@1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#1a1a1a;--navy-mid:#1a1a1a;--navy-light:#2a2a2a;
+  --teal:#e040fb;--teal-light:#e040fb;--teal-pale:rgba(224,64,251,0.07);--teal-border:rgba(224,64,251,0.22);
+  --cream:#f5f4f2;--white:#fff;--muted:#999999;--border:#e8e5e1;
+  --text:#1a1a1a;--text-light:#666666;
+  --success:#34a876;--success-pale:rgba(52,168,118,0.07);--success-border:rgba(52,168,118,0.3);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--cream);color:var(--navy);min-height:100vh}
+textarea{font-family:'Inter',sans-serif}
+
+.prog-bar-wrap{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--navy);height:52px;display:flex;align-items:center;padding:0 20px;gap:14px;box-shadow:0 2px 12px rgba(0,0,0,0.15)}
+.prog-bar-title{font-family:'Playfair Display',serif;font-size:13px;font-weight:700;color:rgba(255,255,255,0.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px}
+.prog-bar-track{flex:1;height:4px;background:rgba(255,255,255,0.1);border-radius:2px;overflow:hidden}
+.prog-bar-fill{height:100%;background:var(--teal);border-radius:2px;transition:width .5s cubic-bezier(.34,1.56,.64,1)}
+.prog-bar-pct{font-size:11px;font-weight:600;color:var(--teal);letter-spacing:1px;white-space:nowrap;min-width:36px;text-align:right}
+
+.screen{display:none;min-height:100vh;padding-top:52px}
+.screen.active{display:block}
+
+.welcome{min-height:100vh;display:flex;flex-direction:column}
+.welcome-hero{background:linear-gradient(170deg,var(--navy) 0%,var(--navy-mid) 55%,var(--navy-light) 100%);padding:64px 32px 56px;text-align:center;position:relative;overflow:hidden;flex:1;display:flex;align-items:center;justify-content:center}
+.welcome-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 60% 10%,rgba(224,64,251,0.05) 0%,transparent 65%);pointer-events:none}
+.welcome-inner{position:relative;z-index:1;max-width:580px;margin:0 auto}
+.wb-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(224,64,251,0.1);border:1px solid rgba(224,64,251,0.22);color:var(--teal);font-size:9px;font-weight:600;letter-spacing:3.5px;text-transform:uppercase;padding:6px 18px;border-radius:50px;margin-bottom:24px}
+.wb-eyebrow-dot{width:5px;height:5px;border-radius:50%;background:var(--teal)}
+.welcome-title{font-family:'Playfair Display',serif;font-size:clamp(30px,5.5vw,52px);font-weight:800;color:#fff;line-height:1.05;margin-bottom:16px}
+.welcome-title em{font-style:italic;color:var(--teal)}
+.welcome-sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(17px,2.5vw,22px);color:rgba(255,255,255,0.5);line-height:1.5;margin-bottom:32px}
+.welcome-meta{display:flex;justify-content:center;gap:20px;margin-bottom:36px;flex-wrap:wrap}
+.meta-pill{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:50px;padding:8px 18px;font-size:12px;color:rgba(255,255,255,0.5);letter-spacing:.5px}
+.meta-pill-icon{font-size:14px}
+.start-btn{display:inline-flex;align-items:center;gap:10px;background:var(--teal);color:#fff;font-family:'Inter',sans-serif;font-size:12px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;padding:18px 48px;border-radius:50px;border:none;cursor:pointer;transition:all .2s}
+.start-btn:hover{background:#d01fe8;transform:translateY(-2px);box-shadow:0 8px 24px rgba(224,64,251,0.35)}
+
+.return-banner{background:rgba(74,184,200,0.08);border:1px solid var(--teal-border);border-radius:14px;padding:18px 22px;display:none;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;max-width:580px;margin:24px auto 0}
+.return-banner.visible{display:flex}
+.return-text{font-size:14px;color:rgba(255,255,255,0.7);line-height:1.5}
+.return-text strong{color:var(--teal)}
+.return-btns{display:flex;gap:8px;flex-shrink:0}
+.return-btn{font-family:'Inter',sans-serif;font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;padding:9px 20px;border-radius:50px;cursor:pointer;transition:all .15s}
+.return-btn.yes{background:var(--teal);color:var(--navy);border:none}
+.return-btn.no{background:transparent;color:var(--muted);border:1.5px solid var(--border)}
+
+.workbook{max-width:720px;margin:0 auto;padding:40px 24px 80px}
+
+.section-header{margin-bottom:32px}
+.section-num{font-size:10px;font-weight:600;letter-spacing:3.5px;text-transform:uppercase;color:var(--teal);margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.section-num::after{content:'';flex:1;height:1px;background:var(--border)}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(22px,4vw,32px);font-weight:800;color:var(--navy);line-height:1.2;margin-bottom:10px}
+.section-title em{font-style:italic;color:var(--teal)}
+.section-intro{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(16px,2vw,19px);color:var(--text-light);line-height:1.6}
+
+.step-card{background:var(--white);border-radius:16px;border:1px solid var(--border);padding:26px 24px;margin-bottom:16px;transition:border-color .2s,box-shadow .2s}
+.step-card:focus-within{border-color:var(--teal);box-shadow:0 0 0 3px rgba(74,184,200,0.08)}
+.step-label{font-size:10px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.step-label-dot{width:6px;height:6px;border-radius:50%;background:var(--teal);flex-shrink:0}
+.step-q{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--navy);line-height:1.45;margin-bottom:16px}
+.step-body{font-size:14px;color:var(--text);line-height:1.72;margin-bottom:14px}
+
+.wb-textarea{width:100%;border:1.5px solid var(--border);border-radius:10px;padding:14px 16px;font-family:'Inter',sans-serif;font-size:14px;color:var(--navy);background:var(--cream);resize:vertical;min-height:100px;transition:border-color .2s,background .2s;outline:none;line-height:1.65}
+.wb-textarea:focus{border-color:var(--teal);background:#fff}
+.wb-textarea::placeholder{color:var(--muted)}
+.char-hint{font-size:11px;color:var(--muted);margin-top:6px}
+
+.mc-options{display:flex;flex-direction:column;gap:8px}
+.mc-option{display:flex;align-items:center;gap:12px;padding:13px 16px;border:1.5px solid var(--border);border-radius:10px;cursor:pointer;transition:all .18s;background:var(--white)}
+.mc-option:hover{border-color:var(--teal);background:var(--teal-pale)}
+.mc-option.selected{border-color:var(--teal);background:var(--teal-pale)}
+.mc-option.selected .mc-circle{background:var(--teal);border-color:var(--teal)}
+.mc-option.selected .mc-circle::after{opacity:1}
+.mc-circle{width:18px;height:18px;border-radius:50%;border:2px solid var(--border);flex-shrink:0;position:relative;transition:all .15s}
+.mc-circle::after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:7px;height:7px;border-radius:50%;background:#fff;opacity:0;transition:opacity .15s}
+.mc-label{font-size:14px;color:var(--text);line-height:1.4}
+
+.ms-option{display:flex;align-items:flex-start;gap:12px;padding:13px 16px;border:1.5px solid var(--border);border-radius:10px;cursor:pointer;transition:all .18s;background:var(--white)}
+.ms-option:hover{border-color:var(--teal);background:var(--teal-pale)}
+.ms-option.selected{border-color:var(--teal);background:var(--teal-pale)}
+.ms-check{width:18px;height:18px;border-radius:4px;border:2px solid var(--border);flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;transition:all .15s;font-size:11px;color:transparent}
+.ms-option.selected .ms-check{background:var(--teal);border-color:var(--teal);color:#fff}
+
+/* Checklist - green tick only, no strikethrough */
+.checklist{display:flex;flex-direction:column;gap:8px}
+.check-item{display:flex;align-items:flex-start;gap:12px;padding:12px 16px;border:1.5px solid var(--border);border-radius:10px;cursor:pointer;transition:all .18s;background:var(--white)}
+.check-item:hover{border-color:var(--teal)}
+.check-item.checked{background:var(--success-pale);border-color:var(--success-border)}
+.check-item.checked .check-box{background:var(--success);border-color:var(--success);color:#fff}
+.check-box{width:20px;height:20px;border-radius:5px;border:2px solid var(--border);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px;color:transparent;transition:all .15s;margin-top:1px}
+.check-text{font-size:14px;color:var(--text);line-height:1.5}
+
+.scale-wrap{display:flex;gap:6px;flex-wrap:wrap}
+.scale-btn{width:44px;height:44px;border-radius:10px;border:1.5px solid var(--border);background:var(--white);font-size:14px;font-weight:600;color:var(--muted);cursor:pointer;transition:all .15s;font-family:'Inter',sans-serif}
+.scale-btn:hover{border-color:var(--teal);color:var(--teal)}
+.scale-btn.selected{background:#1a1a1a;border-color:#1a1a1a;color:#fff}
+.scale-labels{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:8px}
+
+.expand-toggle{display:flex;align-items:center;justify-content:space-between;cursor:pointer;padding:14px 0;border-bottom:1px solid var(--border);user-select:none}
+.expand-toggle-label{font-size:14px;font-weight:600;color:var(--navy)}
+.expand-icon{font-size:18px;color:var(--teal);transition:transform .2s;font-weight:300;line-height:1}
+.expand-icon.open{transform:rotate(45deg)}
+.expand-body{display:none;padding:14px 0 4px;font-size:14px;color:var(--text);line-height:1.72}
+.expand-body.open{display:block}
+
+.takeaway-card{background:var(--navy);border-radius:16px;padding:28px 26px;margin-top:24px;position:relative;overflow:hidden}
+.takeaway-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--teal)}
+.takeaway-label{font-size:10px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--teal);margin-bottom:10px}
+.takeaway-q{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:#fff;margin-bottom:14px;line-height:1.3}
+.wb-textarea-dark{width:100%;border:1.5px solid rgba(255,255,255,0.1);border-radius:10px;padding:14px 16px;font-family:'Inter',sans-serif;font-size:14px;color:#fff;background:rgba(255,255,255,0.05);resize:vertical;min-height:90px;outline:none;transition:border-color .2s;line-height:1.65}
+.wb-textarea-dark:focus{border-color:var(--teal)}
+.wb-textarea-dark::placeholder{color:rgba(255,255,255,0.25)}
+
+.nav-btns{display:flex;justify-content:space-between;align-items:center;margin-top:36px;gap:12px}
+.nav-btn{font-family:'Inter',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:14px 28px;border-radius:50px;cursor:pointer;transition:all .2s}
+.nav-btn.back{background:var(--white);color:var(--navy);border:1.5px solid var(--border)}
+.nav-btn.back:hover{border-color:var(--navy)}
+.nav-btn.next{background:var(--navy);color:#fff;border:none}
+.nav-btn.next:hover{background:var(--teal)}
+.section-dots{display:flex;gap:6px;align-items:center}
+.section-dot{width:8px;height:8px;border-radius:50%;background:var(--border);transition:all .2s;border:none;padding:0;cursor:pointer}
+.section-dot.done{background:var(--teal)}
+.section-dot.active{background:var(--navy);width:22px;border-radius:4px}
+
+.summary-section{background:var(--white);border-radius:16px;border:1px solid var(--border);padding:28px 24px;margin-bottom:16px}
+.summary-section-title{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--navy);margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.summary-item{padding:12px 0;border-bottom:1px solid var(--cream);font-size:14px;color:var(--text);line-height:1.65}
+.summary-item:last-child{border-bottom:none}
+.summary-item-label{font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.summary-item-val{color:var(--navy)}
+.summary-empty{font-style:italic;font-size:13px;color:var(--muted)}
+.action-item{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--cream);font-size:14px;color:var(--text)}
+.action-item:last-child{border-bottom:none}
+.action-dot{width:6px;height:6px;border-radius:50%;background:var(--teal);flex-shrink:0;margin-top:6px}
+
+.inline-link{color:var(--teal);text-decoration:underline;text-underline-offset:2px}
+.inline-link:hover{color:var(--navy)}
+
+.cta-block{background:var(--navy);border-radius:20px;padding:52px 32px;text-align:center;position:relative;overflow:hidden}
+.cta-block::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--teal)}
+.cta-eyebrow{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:20px;color:var(--teal);margin-bottom:12px;display:block}
+.cta-title{font-family:'Playfair Display',serif;font-size:clamp(22px,4vw,30px);font-weight:800;color:#fff;line-height:1.15;margin-bottom:14px}
+.cta-body{font-size:14px;color:rgba(255,255,255,0.85);line-height:1.8;margin-bottom:28px;max-width:440px;margin-left:auto;margin-right:auto}
+.cta-body strong{color:#fff}
+@keyframes glow{0%,100%{box-shadow:0 0 20px rgba(224,64,251,0.3),0 0 40px rgba(224,64,251,0.08)}50%{box-shadow:0 0 32px rgba(224,64,251,0.5),0 0 64px rgba(224,64,251,0.15)}}
+.cta-btn{display:inline-flex;align-items:center;gap:8px;background:var(--teal);color:#fff;font-family:'Inter',sans-serif;font-size:11px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;padding:16px 44px;border-radius:50px;border:none;cursor:pointer;text-decoration:none;animation:glow 2.5s ease-in-out infinite;transition:all .2s}
+.cta-btn:hover{background:#d01fe8;transform:translateY(-2px)}
+.cta-fine{font-size:11px;color:rgba(255,255,255,0.2);margin-top:12px}
+
+.wb-footer{background:var(--white);border-top:1px solid var(--border);padding:44px 24px 36px;text-align:center}
+.wb-footer-divider{width:48px;height:2px;background:var(--teal);margin:0 auto 24px}
+.wb-footer-brand{font-family:'Inter',sans-serif;font-size:11px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:var(--navy);margin-bottom:16px}
+.wb-footer-links{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-bottom:20px}
+.wb-footer-links a{font-family:'Inter',sans-serif;font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--text-light);text-decoration:none;transition:color .2s}
+.wb-footer-links a:hover{color:var(--teal)}
+.wb-footer-sep{font-size:10px;color:var(--border)}
+.wb-footer-legal{font-size:11px;color:var(--muted);line-height:1.8;max-width:520px;margin:0 auto}
+
+@media print{
+  .prog-bar-wrap,.nav-btns{display:none!important}
+  .screen{display:block!important;padding-top:0}
+  .workbook{padding:20px}
+  body{background:#fff}
+}
+@media(max-width:540px){
+  .workbook{padding:28px 16px 60px}
+  .welcome-hero{padding:48px 20px 40px}
+  .step-card{padding:20px 18px}
+  .nav-btns{flex-wrap:wrap;gap:10px}
+  .nav-btn{padding:12px 20px;font-size:10px}
+}
+</style>
+</head>
+<body>
+
+<div class="prog-bar-wrap" id="progBarWrap" style="display:none">
+  <div class="prog-bar-title">Grow Your Email List</div>
+  <div class="prog-bar-track"><div class="prog-bar-fill" id="progBarFill" style="width:0%"></div></div>
+  <div class="prog-bar-pct" id="progBarPct">0%</div>
+</div>
+
+<!-- WELCOME -->
+<div class="screen active" id="screen-welcome">
+  <div class="welcome">
+    <div class="welcome-hero">
+      <div class="welcome-inner">
+        <div class="wb-eyebrow"><span class="wb-eyebrow-dot"></span>Email Marketing Skool</div>
+        <h1 class="welcome-title">Grow Your Email List <em>Without Social Media</em></h1>
+        <p class="welcome-sub">A five-part interactive workbook to help you build a sustainable, social-free list growth strategy that actually fits your life.</p>
+        <div style="width:48px;height:2px;background:var(--teal);margin:0 auto 32px"></div>
+        <div class="welcome-meta">
+          <div class="meta-pill"><span class="meta-pill-icon">◷</span>20 to 25 minutes</div>
+          <div class="meta-pill"><span class="meta-pill-icon">◈</span>5 sections</div>
+          <div class="meta-pill"><span class="meta-pill-icon">✦</span>Progress saved automatically</div>
+        </div>
+        <button class="start-btn" onclick="startWorkbook()">Begin the workbook →</button>
+        <div class="return-banner" id="returnBanner">
+          <div class="return-text"><strong>Welcome back.</strong> You have unfinished progress saved. Would you like to continue where you left off?</div>
+          <div class="return-btns">
+            <button class="return-btn yes" onclick="continueWorkbook()">Continue →</button>
+            <button class="return-btn no" onclick="startFresh()">Start fresh</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 1 -->
+<div class="screen" id="screen-1">
+  <div class="workbook">
+    <div class="section-header">
+      <div class="section-num">Section 01 of 05</div>
+      <h2 class="section-title">Where You Are <em>Right Now</em></h2>
+      <p class="section-intro">Before we build anything new, we need an honest picture of where you're starting. No judgement - just clarity.</p>
+    </div>
+
+    <div class="step-card">
+      <div class="step-label"><span class="step-label-dot"></span>Reflection</div>
+      <div class="step-q">How would you describe your relationship with your email list right now? Be honest.</div>
+      <textarea class="wb-textarea" id="s1_reflect1" placeholder="e.g. I have a list but I barely email them. I'm not sure if it's working…" oninput="save('s1_reflect1',this.value)"></textarea>
+      <div class="char-hint">There's no wrong answer here. Honesty is the starting point.</div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-label"><span class="step-label-dot"></span>Quick Check-In</div>
+      <div class="step-q">Which of these best describes where you're at with list growth right now?</div>
+      <div class="mc-options" id="s1_mc1">
+        <div class="mc-option" onclick="selectMC('s1_mc1',0)"><div class="mc-circle"></div><div class="mc-label">I don't really have a strategy. I just hope people find me</div></div>
+        <div class="mc-option" onclick="selectMC('s1_mc1',1)"><div class="mc-circle"></div><div class="mc-label">I've been relying on social media but it's not sustainable</div></div>
+        <div class="mc-option" onclick="selectMC('s1_mc1',2)"><div class="mc-circle"></div><div class="mc-label">I have some strategies in place but growth feels slow</div></div>
+        <div class="mc-option" onclick="selectMC('s1_mc1',3)"><div class="mc-circle"></div><div class="mc-label">I'm starting from zero and want to do this right from the beginning</div></div>
+        <div class="mc-option" onclick="selectMC('s1_mc1',4)"><div class="mc-circle"></div><div class="mc-label">My list is growing consistently and I want to optimise what's working</div></div>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-label"><span class="step-label-dot"></span>Key Concept</div>
+      <div class="step-q">Why social media isn't a list growth strategy</div>
+      <div class="step-body">Your social media following is borrowed. Your email list is owned. When an algorithm changes, an account gets restricted, or a platform folds, your list is the one asset that comes with you. List growth without social media isn't a workaround. It's actually the smarter long game.</div>
+      <div class="expand-toggle" onclick="toggleExpand(this)">
+        <div class="expand-toggle-label">Read more →</div>
+        <div class="expand-icon">+</div>
+      </div>
+      <div class="expand-body">Think about it this way: a business built on social media is renting its audience. A business built on email owns its audience. A recent report showed that only 3% of your social followers even see your content - so it's kind of like they don't exist at all. Your email list belongs to you. No one can take it away. You can back it up. It's yours to keep and grow. The most successful online business owners treat their email list as their most valuable asset, not their follower count.</div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-label"><span class="step-label-dot"></span>Self-Assessment</div>
+      <div class="step-q">Right now, how confident do you feel that your list is growing consistently?</div>
+      <div class="scale-wrap" id="s1_scale1">
+        <button class="scale-btn" onclick="selectScale('s1_scale1',1)">1</button>
+        <button class="scale-btn" onclick="selectScale('s1_scale1',2)">2</button>
+        <button class="scale-btn" onclick="selectScale('s1_scale1',3)">3</button>
+        <button class="scale-btn" onclick="selectScale('s1_scale1',4)">4</button>
+        <button class="scale-btn" onclick="selectScale('s1_scale1',5)">5</button>
+        <button class="scale-btn" onclick="selectScale('s1_scale1',6)">6</button>
+        <button class="scale-btn" onclick="selectScale('s1_scale1',7)">7</button>
+        <button class="scale-btn" onclick="selectScale('s1_scale1',8)">8</button>
+        <button class="scale-btn" onclick="selectScale('s1_scale1',9)">9</button>
+        <button class="scale-btn" onclick="selectScale('s1_scale1',10)">10</button>
+      </div>
+      <div class="scale-labels"><span>Not at all confident</span><span>Completely confident</span></div>
+    </div>
+
+    <div class="takeaway-card">
+      <div class="takeaway-label">Section Checkpoint</div>
+      <div class="takeaway-q">What is the most honest thing you can say about where your list growth is right now?</div>
+      <textarea class="wb-textarea-dark" id="s1_takeaway" placeholder="Your response…" oninput="save('s1_takeaway',this.value)"></textarea>
+    </div>
+
+    <div class="nav-btns">
+      <button class="nav-btn back" onclick="goTo('welcome')">← Back</button>
+      <div class="section-dots" id="dots-1"></div>
+      <button class="nav-btn next" onclick="goTo(2)">Next section →</button>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 2 -->
+<div class="screen" id="screen-2">
+  <div class="workbook">
+    <div class="section-header">
+      <div class="section-num">Section 02 of 05</div>
+      <h2 class="section-title">Your Freebie <em>Foundation</em></h2>
+      <p class="section-intro">Your lead magnet is the engine of your list. If people aren't signing up, it's usually a freebie problem - not a traffic problem.</p>
+    </div>
+
+    <div class="step-card">
+      <div class="step-label"><span class="step-label-dot"></span>Checklist</div>
+      <div class="step-q">A high-converting lead magnet does all of these things. Check off the ones yours currently does.</div>
+      <div class="checklist" id="s2_check1">
+        <div class="check-item" onclick="toggleCheck(this,'s2_check1',0)"><div class="check-box">✓</div><div class="check-text">Solves one specific problem for one specific person</div></div>
+        <div class="check-item" onclick="toggleCheck(this,'s2_check1',1)"><div class="check-box">✓</div><div class="check-text">Delivers a quick win - results in under 30 minutes</div></div>
+        <div class="check-item" onclick="toggleCheck(this,'s2_check1',2)"><div class="check-box">✓</div><div class="check-text">Has a title that immediately communicates the outcome</div></div>
+        <div class="check-item" onclick="toggleCheck(this,'s2_check1',3)"><div class="check-box">✓</div><div class="check-text">Attracts the exact person who would buy my paid offer</div></div>
+        <div class="check-item" onclick="toggleCheck(this,'s2_check1',4)"><div class="check-box">✓</div><div class="check-text">Has a dedicated landing page (not just a pop-up)</div></div>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-label"><span class="step-label-dot"></span>Select All That Apply</div>
+      <div class="step-q">What type of lead magnet do you currently have (or want to create)?</div>
+      <div style="display:flex;flex-direction:column;gap:8px" id="s2_ms1">
+        <div class="ms-option" onclick="toggleMS(this,'s2_ms1',0)"><div class="ms-check">✓</div><div class="mc-label">PDF guide, checklist, or template</div></div>
+        <div class="ms-option" onclick="toggleMS(this,'s2_ms1',1)"><div class="ms-check">✓</div><div class="mc-label">Quiz or scorecard</div></div>
+        <div class="ms-option" onclick="toggleMS(this,'s2_ms1',2)"><div class="ms-check">✓</div><div class="mc-label">Mini course or video training</div></div>
+        <div class="ms-option" onclick="toggleMS(this,'s2_ms1',3)"><div class="ms-check">✓</div><div class="mc-label">Webinar or workshop replay</div></div>
+        <div class="ms-option" onclick="toggleMS(this,'s2_ms1',4)"><div class="ms-check">✓</div><div class="mc-label">Swipe file, toolkit, or resource library</div></div>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-label"><span class="step-label-dot"></span>Dig Deeper</div>
+      <div class="step-q">If someone asked your ideal subscriber "What's the one thing you wish you had a shortcut for?" - what would they say?</div>
+      <textarea class="wb-textarea" id="s2_reflect1" placeholder="Think about the specific pain point your person is Googling at 11pm…" oninput="save('s2_reflect1',this.value)"></textarea>
+    </div>
+
+    <div class="step-card">
+      <div class="step-label"><span class="step-label-dot"></span>Action Step</div>
+      <div class="step-q">Based on what you've uncovered, what is one thing you will do to improve or create your lead magnet this week?</div>
+      <textarea class="wb-textarea" id="s2_action1" placeholder="My action step is…" oninput="save('s2_action1',this.value)"></textarea>
+      <div class="char-hint">This will appear in your action plan at the end.</div>
+    </div>
+
+    <div class="takeaway-card">
+      <div class="takeaway-label">Section Checkpoint</div>
+      <div class="takeaway-q">What is the biggest gap between your current lead magnet and what it could be?</div>
+      <textarea class="wb-textarea-dark" id="s2_takeaway" placeholder="Your response…" oninput="save('s2_takeaway',this.value)"></textarea>
+    </div>
+
+    <div class="nav-btns">
+      <button class="nav-btn back" onclick="goTo(1)">← Back</button>
+      <div class="section-dots" id="dots-2"></div>
+      <button class="nav-btn next" onclick="goTo(3)">Next section →</button>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 3 -->
+<div class="screen" id="screen-3">
+  <div class="workbook">
+    <div class="section-header">
+      <div class="section-num">Section 03 of 05</div>
+      <h2 class="section-title">Your Growth <em>Channels</em></h2>
+      <p class="section-intro">List growth without social media is 100% possible - but it requires choosing the right strategies for your energy, audience, and business model.</p>
+    </div>
+
+    <div class="step-card">
+      <div class="step-label"><span class="step-label-dot"></span>Reflection</div>
+      <div class="step-q">Outside of social media, where does your ideal subscriber actually spend their time? What do they read, listen to, attend, or search for?</div>
+      <textarea class="wb-textarea" id="s3_reflect1" placeholder="Think about the podcasts they listen to, the communities they're in, the searches they run…" oninput="save('s3_reflect1',this.value)"></textarea>
+    </div>
+
+    <div class="step-card">
+      <div class="step-label"><span class="step-label-dot"></span>Key Concept</div>
+      <div class="step-q">The V2 Framework: two sides of social-free visibility</div>
+      <div class="step-body">The V2 Framework uses two sides working together. On one side: relationship-based strategies where you borrow other people's warm audiences - think podcast guesting, freebie swaps, bundles, summits, and collaborations. On the other side: search and SEO strategies where people find you through long-form content, podcast show notes, blogging, YouTube, Pinterest, and PR. Short-term wins through relationships. Long-term compound growth through search. Both lead back to the one asset you own: your email list.</div>
+      <div class="expand-toggle" onclick="toggleExpand(this)">
+        <div class="expand-toggle-label">Read more →</div>
+        <div class="expand-icon">+</div>
+      </div>
+      <div class="expand-body">The key is not to do everything - it's to choose one strategy from each side and commit to them for 90 days. If you're already doing something on one side (like a weekly podcast), you don't need to add more there. Just find your one thing on the other side. Put your blinders on. Go all in. Then review the results at the end of the quarter and decide what to keep. Want a full walkthrough of the V2 Framework? <a class="inline-link" href="https://www.skool.com/email-marketing-skool" target="_blank" rel="noopener">Head to the Email Marketing Starter Kit inside Skool for a refresher.</a></div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-label"><span class="step-label-dot"></span>Multiple Choice</div>
+      <div class="step-q">Based on your current energy, time, and resources - which channel feels like the most realistic starting point for you?</div>
+      <div class="mc-options" id="s3_mc1">
+        <div class="mc-option" onclick="selectMC('s3_mc1',0)"><div class="mc-circle"></div><div class="mc-label">Collaborations - podcast guesting, freebie swaps, bundles, or summits</div></div>
+        <div class="mc-option" onclick="selectMC('s3_mc1',1)"><div class="mc-circle"></div><div class="mc-label">SEO content - blogging, podcasting, YouTube, or Pinterest</div></div>
+        <div class="mc-option" onclick="selectMC('s3_mc1',2)"><div class="mc-circle"></div><div class="mc-label">Paid traffic - running ads to my landing page</div></div>
+        <div class="mc-option" onclick="selectMC('s3_mc1',3)"><div class="mc-circle"></div><div class="mc-label">Warm referrals - activating my existing list to share</div></div>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-label"><span class="step-label-dot"></span>Action Step</div>
+      <div class="step-q">Name one specific person, platform, or opportunity in your chosen channel that you could pursue in the next 30 days.</div>
+      <textarea class="wb-textarea" id="s3_action1" placeholder="My action step is…" oninput="save('s3_action1',this.value)"></textarea>
+      <div class="char-hint">This will appear in your action plan at the end.</div>
+    </div>
+
+    <div class="takeaway-card">
+      <div class="takeaway-label">Section Checkpoint</div>
+      <div class="takeaway-q">Which growth strategy are you committing to focus on first, and why does it feel right for where you are now?</div>
+      <textarea class="wb-textarea-dark" id="s3_takeaway" placeholder="Your response…" oninput="save('s3_takeaway',this.value)"></textarea>
+    </div>
+
+    <div class="nav-btns">
+      <button class="nav-btn back" onclick="goTo(2)">← Back</button>
+      <div class="section-dots" id="dots-3"></div>
+      <button class="nav-btn next" onclick="goTo(4)">Next section →</button>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 4 -->
+<div class="screen" id="screen-4">
+  <div class="workbook">
+    <div class="section-header">
+      <div class="section-num">Section 04 of 05</div>
+      <h2 class="section-title">Your Start Here <em>Email</em></h2>
+      <p class="section-intro">Getting people onto your list is only half the job. What happens the moment they subscribe determines whether they become buyers - or just numbers.</p>
+    </div>
+
+    <div class="step-card">
+      <div class="step-label"><span class="step-label-dot"></span>Self-Assessment</div>
+      <div class="step-q">How would you rate your current Start Here email - the first email a new subscriber receives from you?</div>
+      <div class="scale-wrap" id="s4_scale1">
+        <button class="scale-btn" onclick="selectScale('s4_scale1',1)">1</button>
+        <button class="scale-btn" onclick="selectScale('s4_scale1',2)">2</button>
+        <button class="scale-btn" onclick="selectScale('s4_scale1',3)">3</button>
+        <button class="scale-btn" onclick="selectScale('s4_scale1',4)">4</button>
+        <button class="scale-btn" onclick="selectScale('s4_scale1',5)">5</button>
+        <button class="scale-btn" onclick="selectScale('s4_scale1',6)">6</button>
+        <button class="scale-btn" onclick="selectScale('s4_scale1',7)">7</button>
+        <button class="scale-btn" onclick="selectScale('s4_scale1',8)">8</button>
+        <button class="scale-btn" onclick="selectScale('s4_scale1',9)">9</button>
+        <button class="scale-btn" onclick="selectScale('s4_scale1',10)">10</button>
+      </div>
+      <div class="scale-labels"><span>I don't have one yet</span><span>Warm, clear, converting</span></div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-label"><span class="step-label-dot"></span>Key Concept</div>
+      <div class="step-q">Why one great Start Here email beats a long welcome sequence</div>
+      <div class="step-body">In 2026, you don't need a long multi-email welcome sequence to warm people up. Most people already know what they signed up for. They're smart, they're busy, and they can feel a funnel coming a mile away. What does work? One clear, thoughtful Start Here email that sets expectations, builds trust, invites connection, and gently shows people how to stay close to your world.</div>
+      <div class="expand-toggle" onclick="toggleExpand(this)">
+        <div class="expand-toggle-label">Read more →</div>
+        <div class="expand-icon">+</div>
+      </div>
+      <div class="expand-body">The delivery email almost always gets the highest open rate of anything you'll ever send. People want clarity, not overwhelm. Long welcome sequences often get skimmed or ignored. A single Start Here email respects your subscriber's time and your energy. It says: I see you. Here's what matters. Take what you need. You can also reuse it across multiple opt-ins - just tweak one or two lines to match the context and let your voice do the work.</div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-label"><span class="step-label-dot"></span>Checklist</div>
+      <div class="step-q">A great Start Here email does all of these. Check off what yours currently includes.</div>
+      <div class="checklist" id="s4_check1">
+        <div class="check-item" onclick="toggleCheck(this,'s4_check1',0)"><div class="check-box">✓</div><div class="check-text">Delivers the freebie or resource immediately and clearly</div></div>
+        <div class="check-item" onclick="toggleCheck(this,'s4_check1',1)"><div class="check-box">✓</div><div class="check-text">Introduces me as a real person with a warm, personal tone</div></div>
+        <div class="check-item" onclick="toggleCheck(this,'s4_check1',2)"><div class="check-box">✓</div><div class="check-text">Sets clear expectations for what they'll receive and how often</div></div>
+        <div class="check-item" onclick="toggleCheck(this,'s4_check1',3)"><div class="check-box">✓</div><div class="check-text">Invites a reply or a simple action to build connection</div></div>
+        <div class="check-item" onclick="toggleCheck(this,'s4_check1',4)"><div class="check-box">✓</div><div class="check-text">Gently points them to how they can stay close to my world</div></div>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-label"><span class="step-label-dot"></span>Reflection</div>
+      <div class="step-q">If a new subscriber read your Start Here email right now, what would they know about you, believe about what's possible for them, and feel ready to do next?</div>
+      <textarea class="wb-textarea" id="s4_reflect1" placeholder="Think about the first impression you're making and the feeling you want to leave them with…" oninput="save('s4_reflect1',this.value)"></textarea>
+    </div>
+
+    <div class="step-card">
+      <div class="step-label"><span class="step-label-dot"></span>Action Step</div>
+      <div class="step-q">What will you do with your Start Here email this week? If you have one, check the data - aim for at least 50% open rate and 5% click rate. If you don't have one yet, commit to writing it.</div>
+      <textarea class="wb-textarea" id="s4_action1" placeholder="My action step is…" oninput="save('s4_action1',this.value)"></textarea>
+      <div class="char-hint">This will appear in your action plan at the end.</div>
+    </div>
+
+    <div class="takeaway-card">
+      <div class="takeaway-label">Section Checkpoint</div>
+      <div class="takeaway-q">What is the one thing missing from your current Start Here email that would make the biggest difference to the first impression you're making?</div>
+      <textarea class="wb-textarea-dark" id="s4_takeaway" placeholder="Your response…" oninput="save('s4_takeaway',this.value)"></textarea>
+    </div>
+
+    <div class="nav-btns">
+      <button class="nav-btn back" onclick="goTo(3)">← Back</button>
+      <div class="section-dots" id="dots-4"></div>
+      <button class="nav-btn next" onclick="goTo(5)">Next section →</button>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 5 -->
+<div class="screen" id="screen-5">
+  <div class="workbook">
+    <div class="section-header">
+      <div class="section-num">Section 05 of 05</div>
+      <h2 class="section-title">Your 90-Day <em>Growth Plan</em></h2>
+      <p class="section-intro">Everything you've uncovered in this workbook now becomes a plan. Not a vague intention - a specific, committed strategy for the next 90 days.</p>
+    </div>
+
+    <div class="step-card">
+      <div class="step-label"><span class="step-label-dot"></span>Select All That Apply</div>
+      <div class="step-q">Which of these will be part of your list growth strategy over the next 90 days?</div>
+      <div style="display:flex;flex-direction:column;gap:8px" id="s5_ms1">
+        <div class="ms-option" onclick="toggleMS(this,'s5_ms1',0)"><div class="ms-check">✓</div><div class="mc-label">Create or improve my lead magnet</div></div>
+        <div class="ms-option" onclick="toggleMS(this,'s5_ms1',1)"><div class="ms-check">✓</div><div class="mc-label">Write or improve my Start Here email</div></div>
+        <div class="ms-option" onclick="toggleMS(this,'s5_ms1',2)"><div class="ms-check">✓</div><div class="mc-label">Do at least one collaboration or freebie swap</div></div>
+        <div class="ms-option" onclick="toggleMS(this,'s5_ms1',3)"><div class="ms-check">✓</div><div class="mc-label">Create SEO content that drives traffic to my freebie</div></div>
+        <div class="ms-option" onclick="toggleMS(this,'s5_ms1',4)"><div class="ms-check">✓</div><div class="mc-label">Run a paid traffic campaign to my landing page</div></div>
+        <div class="ms-option" onclick="toggleMS(this,'s5_ms1',5)"><div class="ms-check">✓</div><div class="mc-label">Email my existing list regularly and ask them to share</div></div>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-label"><span class="step-label-dot"></span>Reflection</div>
+      <div class="step-q">90 days from now, what does success look like? Be specific - how many subscribers, what systems are in place, how does it feel?</div>
+      <textarea class="wb-textarea" id="s5_reflect1" placeholder="In 90 days, I will have…" oninput="save('s5_reflect1',this.value)"></textarea>
+    </div>
+
+    <div class="step-card">
+      <div class="step-label"><span class="step-label-dot"></span>Commitment</div>
+      <div class="step-q">Write a one-sentence commitment to yourself - the thing you are choosing to prioritise above everything else when it comes to list growth.</div>
+      <textarea class="wb-textarea" id="s5_action1" placeholder="I commit to…" oninput="save('s5_action1',this.value)"></textarea>
+      <div class="char-hint">This will appear in your action plan at the end.</div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-label"><span class="step-label-dot"></span>Final Thought</div>
+      <div class="step-q">You don't need to be everywhere. You need to be consistent.</div>
+      <div class="step-body">The business owners who grow the fastest without social media are not the ones with the best tactics. They are the ones who picked one channel, showed up consistently, and kept going long after everyone else quit. You now have everything you need to be one of them.</div>
+      <div class="expand-toggle" onclick="toggleExpand(this)">
+        <div class="expand-toggle-label">A note on consistency →</div>
+        <div class="expand-icon">+</div>
+      </div>
+      <div class="expand-body">Consistency is not about doing more. It's about doing the right things repeatedly, without burning out. That means choosing one growth strategy and going deep on it rather than dabbling in five. It means emailing your list every week, even when it feels like nothing is happening. It means trusting that compound effort pays off, because it always does. The people reading your emails six months from now are the ones you haven't met yet.</div>
+    </div>
+
+    <div class="takeaway-card">
+      <div class="takeaway-label">Final Checkpoint</div>
+      <div class="takeaway-q">What is the most important thing you are taking away from this workbook - and what will you do with it?</div>
+      <textarea class="wb-textarea-dark" id="s5_takeaway" placeholder="Your response…" oninput="save('s5_takeaway',this.value)"></textarea>
+    </div>
+
+    <div class="nav-btns">
+      <button class="nav-btn back" onclick="goTo(4)">← Back</button>
+      <div class="section-dots" id="dots-5"></div>
+      <button class="nav-btn next" onclick="goToSummary()">See my summary →</button>
+    </div>
+  </div>
+</div>
+
+<!-- SUMMARY -->
+<div class="screen" id="screen-summary">
+  <div class="workbook">
+    <div class="section-header">
+      <div class="section-num">Your Results</div>
+      <h2 class="section-title">Your <em>Growth Summary</em></h2>
+      <p class="section-intro">Here's everything you uncovered - your reflections, your actions, and your commitments, all in one place.</p>
+    </div>
+
+    <div class="summary-section">
+      <div class="summary-section-title">✦ Your Key Takeaways</div>
+      <div id="summary-takeaways"><p class="summary-empty">Complete the workbook sections to see your takeaways here.</p></div>
+    </div>
+
+    <div class="summary-section">
+      <div class="summary-section-title">◈ Your Action Plan</div>
+      <div id="summary-actions"><p class="summary-empty">Complete the action steps to see them here.</p></div>
+    </div>
+
+    <div class="summary-section">
+      <div class="summary-section-title">◉ Your Reflections</div>
+      <div id="summary-reflections"><p class="summary-empty">Complete the reflection prompts to see them here.</p></div>
+    </div>
+
+    <div class="cta-block" style="margin-top:32px">
+      <span class="cta-eyebrow">ready to go deeper?</span>
+      <h2 class="cta-title">Everything you need to grow your list is inside Email Marketing Skool</h2>
+      <p class="cta-body">You've done the thinking. Now let's build the systems. Inside Email Marketing Skool you'll find <strong>tools, templates, and a community</strong> of women who are growing their lists and launching their offers - without social media.</p>
+      <a href="https://www.skool.com/email-marketing-skool/about" class="cta-btn" target="_blank" rel="noopener">Join Email Marketing Skool →</a>
+      <div class="cta-fine">Free to join. Upgrade anytime.</div>
+    </div>
+
+    <div class="nav-btns" style="margin-top:32px">
+      <button class="nav-btn back" onclick="goTo(5)">← Back</button>
+      <button class="nav-btn next" onclick="window.print()">Print / Save as PDF</button>
+    </div>
+  </div>
+
+  <div class="wb-footer">
+    <div class="wb-footer-brand">Kylie Kelly</div>
+    <div class="wb-footer-legal">&copy; 2026 Kylie Kelly · ABN 76 205 632 387 · All rights reserved.<br>Part of Email Marketing Skool. For member use only.</div>
+  </div>
+</div>
+
+<script>
+const LS_KEY='ioi_wb_example_v2';
+let data={};
+try{const s=localStorage.getItem(LS_KEY);if(s)data=JSON.parse(s);}catch(e){}
+
+function save(k,v){data[k]=v;try{localStorage.setItem(LS_KEY,JSON.stringify(data));}catch(e){}updateProgress();}
+function load(k){return data[k]||'';}
+
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('screen-'+(typeof id==='number'?id:id)).classList.add('active');
+  window.scrollTo(0,0);
+  document.getElementById('progBarWrap').style.display=(id==='welcome')?'none':'flex';
+  if(typeof id==='number')renderDots(id);
+  updateProgress();
+  save('_lastScreen',id);
+}
+
+function goTo(id){showScreen(id);}
+function goToSummary(){buildSummary();showScreen('summary');}
+
+function renderDots(active){
+  for(let i=1;i<=5;i++){
+    const el=document.getElementById('dots-'+i);if(!el)continue;
+    el.innerHTML='';
+    for(let j=1;j<=5;j++){
+      const d=document.createElement('button');
+      d.className='section-dot'+(j===active?' active':j<active?' done':'');
+      d.onclick=()=>goTo(j);el.appendChild(d);
+    }
+  }
+}
+
+function startWorkbook(){save('_started',Date.now());showScreen(1);restoreAll();}
+function continueWorkbook(){const l=load('_lastScreen');showScreen(l&&l!=='welcome'?l:1);restoreAll();}
+function startFresh(){data={};try{localStorage.removeItem(LS_KEY);}catch(e){}document.getElementById('returnBanner').classList.remove('visible');startWorkbook();}
+
+window.addEventListener('DOMContentLoaded',()=>{if(load('_started'))document.getElementById('returnBanner').classList.add('visible');});
+
+function restoreAll(){
+  document.querySelectorAll('textarea[id]').forEach(el=>{const v=load(el.id);if(v)el.value=v;});
+  ['s1_mc1','s3_mc1'].forEach(id=>{const v=load(id+'_sel');if(v!==''&&v!==undefined)selectMC(id,parseInt(v),true);});
+  ['s1_scale1','s4_scale1'].forEach(id=>{const v=load(id+'_sel');if(v)selectScale(id,parseInt(v),true);});
+  ['s2_check1','s4_check1'].forEach(id=>{const v=load(id+'_checked');if(v){const arr=JSON.parse(v);document.querySelectorAll('#'+id+' .check-item').forEach((c,i)=>{if(arr[i])c.classList.add('checked');});}});
+  ['s2_ms1','s5_ms1'].forEach(id=>{const v=load(id+'_sel');if(v){const arr=JSON.parse(v);document.querySelectorAll('#'+id+' .ms-option').forEach((o,i)=>{if(arr[i])o.classList.add('selected');});}});
+}
+
+function selectMC(g,idx,silent){document.querySelectorAll('#'+g+' .mc-option').forEach((o,i)=>o.classList.toggle('selected',i===idx));if(!silent)save(g+'_sel',idx);}
+function selectScale(g,val,silent){document.querySelectorAll('#'+g+' .scale-btn').forEach((b,i)=>b.classList.toggle('selected',i+1===val));if(!silent)save(g+'_sel',val);}
+function toggleCheck(el,g){el.classList.toggle('checked');const items=document.querySelectorAll('#'+g+' .check-item');save(g+'_checked',JSON.stringify(Array.from(items).map(i=>i.classList.contains('checked'))));}
+function toggleMS(el,g){el.classList.toggle('selected');const opts=document.querySelectorAll('#'+g+' .ms-option');save(g+'_sel',JSON.stringify(Array.from(opts).map(o=>o.classList.contains('selected'))));}
+function toggleExpand(toggle){const icon=toggle.querySelector('.expand-icon');const body=toggle.nextElementSibling;icon.classList.toggle('open');body.classList.toggle('open');toggle.querySelector('.expand-toggle-label').textContent=body.classList.contains('open')?'Read less ↑':'Read more →';}
+
+function updateProgress(){
+  const fields=['s1_reflect1','s1_mc1_sel','s1_scale1_sel','s1_takeaway','s2_check1_checked','s2_ms1_sel','s2_reflect1','s2_action1','s2_takeaway','s3_reflect1','s3_mc1_sel','s3_action1','s3_takeaway','s4_scale1_sel','s4_check1_checked','s4_reflect1','s4_action1','s4_takeaway','s5_ms1_sel','s5_reflect1','s5_action1','s5_takeaway'];
+  const filled=fields.filter(f=>{const v=load(f);return v&&v!=='[]'&&v!=='null'&&v!=='undefined';}).length;
+  const pct=Math.round((filled/fields.length)*100);
+  document.getElementById('progBarFill').style.width=pct+'%';
+  document.getElementById('progBarPct').textContent=pct+'%';
+}
+
+function buildSummary(){
+  const labels=['Section 1 — Where You Are Now','Section 2 — Your Freebie Foundation','Section 3 — Your Growth Channels','Section 4 — Your Start Here Email','Section 5 — Your 90-Day Plan'];
+  const tw=['s1_takeaway','s2_takeaway','s3_takeaway','s4_takeaway','s5_takeaway'].map((id,i)=>{const v=load(id);return v?`<div class="summary-item"><div class="summary-item-label">${labels[i]}</div><div class="summary-item-val">${v}</div></div>`:''}).filter(Boolean).join('');
+  document.getElementById('summary-takeaways').innerHTML=tw||'<p class="summary-empty">No takeaways recorded yet.</p>';
+  const ac=['s2_action1','s3_action1','s4_action1','s5_action1'].map(id=>{const v=load(id);return v?`<div class="action-item"><div class="action-dot"></div><div>${v}</div></div>`:''}).filter(Boolean).join('');
+  document.getElementById('summary-actions').innerHTML=ac||'<p class="summary-empty">No action steps recorded yet.</p>';
+  const rf=['s1_reflect1','s2_reflect1','s3_reflect1','s4_reflect1','s5_reflect1'].map((id,i)=>{const v=load(id);return v?`<div class="summary-item"><div class="summary-item-label">${labels[i]}</div><div class="summary-item-val">${v}</div></div>`:''}).filter(Boolean).join('');
+  document.getElementById('summary-reflections').innerHTML=rf||'<p class="summary-empty">No reflections recorded yet.</p>';
+}
+
+updateProgress();
+</script>
+</body>
+</html>
